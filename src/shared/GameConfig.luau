@@ -3,7 +3,7 @@ local GameConfig = {}
 -- Game rules
 GameConfig.CAPTURES_TO_WIN    = 3
 GameConfig.MASCOT_RETURN_DELAY = 15  -- seconds before a dropped mascot returns home
-GameConfig.PENTAGON_RADIUS     = 120  -- studs from arena center to each base center
+GameConfig.PENTAGON_RADIUS     = 200  -- studs from arena center to each base center
 
 -- Five schools, each with a unique mascot
 -- Index order determines position on the pentagon (starting north, clockwise)

@@ -44,7 +44,7 @@ Rojo maps:
 |---|---|
 | `CAPTURES_TO_WIN` | 3 |
 | `MASCOT_RETURN_DELAY` | 15 seconds |
-| `PENTAGON_RADIUS` | 120 studs |
+| `PENTAGON_RADIUS` | 200 studs |
 
 ### Teams (pentagon order, starting north, clockwise)
 | # | Team | Mascot | Color |
@@ -72,8 +72,11 @@ States: `home → carried → dropped → home`
 - **Reset:** `MascotManager.resetAll()` called on new round.
 
 ## Map Layout
-- Arena floor: 320×320 grass, centered at origin
-- 5 bases at `PENTAGON_RADIUS` (120 studs) from center
+- Terrain: 840×840 stud `workspace.Terrain` generated with 3-octave Perlin noise (8-stud column grid)
+  - Materials: `Grass` (low), `LeafyGrass` (mid-slope >16 studs), `Rock` (peaks >26 studs)
+  - Smooth flat zones carved around each base (65-stud radius) and map center (40-stud radius)
+  - Yields every row during generation to keep server responsive
+- 5 bases at `PENTAGON_RADIUS` (200 studs) from center
 - Each base: 50×50 colored platform + 3-sided perimeter walls (arena-facing side open)
 - **Pedestal:** 8×3×8 Neon part, pushed 18 studs toward back of base
 - **Capture zone:** 12×4×12 semi-transparent Neon part, 15 studs toward arena center from base center
